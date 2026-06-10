@@ -1,59 +1,305 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Technical Assessment -- CSV to Shopify Product Import System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Overview
 
-## About Laravel
+This project is a Laravel 12 application that allows users to:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-   Upload CSV files containing product data
+-   Process CSV files asynchronously using Laravel Queues
+-   Import products into Shopify using the Shopify API (GraphQL
+    preferred)
+-   Track product import status in real time
+-   View upload history and error logs through a dashboard
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+------------------------------------------------------------------------
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Features
 
-## Learning Laravel
+## 1. CSV Upload
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+-   Upload CSV files through a responsive web interface
+-   Client-side validation for:
+    -   File type (.csv)
+    -   File size limits
+-   Upload success/failure notifications
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 2. Background Processing
 
-## Laravel Sponsors
+-   CSV files are processed asynchronously using Laravel Jobs and Queues
+-   Large files do not block the user interface
+-   Automatic validation and error handling
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 3. Shopify Integration
 
-### Premium Partners
+-   Map CSV columns to Shopify product fields
+-   Create new products in Shopify
+-   Update products if they already exist
+-   GraphQL-based Shopify integration
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 4. Import Dashboard
 
-## Contributing
+Track:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+-   Upload history
+-   Product processing status
+    -   Pending
+    -   Processing
+    -   Successful
+    -   Failed
+-   Error messages
+-   Import statistics
 
-## Code of Conduct
+## 5. Logging
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+-   Import activity logging
+-   Error logging
+-   Dashboard log viewer
+-   Notification support for critical failures
 
-## Security Vulnerabilities
+------------------------------------------------------------------------
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Technology Stack
 
-## License
+-   Laravel 12
+-   PHP 8.3+
+-   MySQL
+-   Laravel Queue
+-   Shopify GraphQL API
+-   Blade / Vue / React (depending on implementation)
+-   Bootstrap / Tailwind CSS
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+------------------------------------------------------------------------
+
+# Database Structure
+
+## uploads
+
+Stores uploaded CSV files.
+
+  Column       Description
+  ------------ --------------------
+  id           Primary key
+  filename     Uploaded file name
+  path         File location
+  status       Upload status
+  created_at   Timestamp
+
+## products
+
+Stores imported products.
+
+  Column       Description
+  ------------ --------------------
+  id           Primary key
+  upload_id    Related upload
+  title        Product title
+  sku          Product SKU
+  shopify_id   Shopify product ID
+  status       Import status
+
+## import_logs
+
+Stores import history and errors.
+
+  Column       Description
+  ------------ -----------------
+  id           Primary key
+  product_id   Related product
+  status       Success/Failure
+  message      Log message
+
+------------------------------------------------------------------------
+
+# Project Setup
+
+## Step 1 -- Clone Repository
+
+``` bash
+git clone https://github.com/your-username/shopify-import-system.git
+cd shopify-import-system
+```
+
+## Step 2 -- Install Dependencies
+
+``` bash
+composer install
+npm install
+```
+
+## Step 3 -- Configure Environment
+
+Create environment file:
+
+``` bash
+cp .env.example .env
+```
+
+Generate application key:
+
+``` bash
+php artisan key:generate
+```
+
+------------------------------------------------------------------------
+
+## Step 4 -- Configure Database
+
+Update `.env`:
+
+``` env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=shopify_import
+DB_USERNAME=root
+DB_PASSWORD=secret
+```
+
+------------------------------------------------------------------------
+
+## Step 5 -- Configure Shopify Credentials
+
+Add the following to `.env`:
+
+``` env
+SHOPIFY_STORE=my-store.myshopify.com
+SHOPIFY_ACCESS_TOKEN=your-access-token
+SHOPIFY_API_VERSION=2025-01
+```
+
+------------------------------------------------------------------------
+
+## Step 6 -- Run Migrations
+
+``` bash
+php artisan migrate
+```
+
+------------------------------------------------------------------------
+
+## Step 7 -- Configure Queue
+
+Update `.env`:
+
+``` env
+QUEUE_CONNECTION=database
+```
+
+Create queue tables:
+
+``` bash
+php artisan queue:table
+php artisan migrate
+```
+
+Run queue worker:
+
+``` bash
+php artisan queue:work
+```
+
+------------------------------------------------------------------------
+
+## Step 8 -- Build Frontend Assets
+
+``` bash
+npm run build
+```
+
+For development:
+
+``` bash
+npm run dev
+```
+
+------------------------------------------------------------------------
+
+## Step 9 -- Start Application
+
+``` bash
+php artisan serve
+```
+
+Application URL:
+
+``` text
+http://127.0.0.1:8000
+```
+
+------------------------------------------------------------------------
+
+# CSV Format Example
+
+``` csv
+title,description,price,sku,inventory
+T-Shirt,Cotton T-Shirt,29.99,TSHIRT001,100
+Shoes,Running Shoes,89.99,SHOE001,50
+```
+
+------------------------------------------------------------------------
+
+# Queue Workflow
+
+1.  User uploads CSV
+2.  Upload record created
+3.  Import job dispatched
+4.  Queue worker processes file
+5.  Product validation performed
+6.  Shopify GraphQL mutation executed
+7.  Status updated
+8.  Dashboard refreshed
+
+------------------------------------------------------------------------
+
+# Testing
+
+Run PHPUnit tests:
+
+``` bash
+php artisan test
+```
+
+Or:
+
+``` bash
+vendor/bin/phpunit
+```
+
+------------------------------------------------------------------------
+
+# Assumptions & Design Decisions
+
+-   Shopify GraphQL API is preferred over REST API.
+-   Queue processing is mandatory for scalability.
+-   Product SKU is used to determine whether a product should be created
+    or updated.
+-   Failed imports do not stop processing of remaining records.
+-   All import events are logged for auditing purposes.
+
+------------------------------------------------------------------------
+
+# Future Improvements
+
+-   Real-time dashboard updates using Laravel Reverb/WebSockets
+-   CSV template download
+-   Retry failed imports
+-   Bulk Shopify updates
+-   Email notifications
+-   Multi-store Shopify support
+
+------------------------------------------------------------------------
+
+# Submission Checklist
+
+-   [ ] Source code pushed to GitHub
+-   [ ] README completed
+-   [ ] Database migrations included
+-   [ ] Queue implementation completed
+-   [ ] Shopify integration completed
+-   [ ] Test cases added
+
+------------------------------------------------------------------------
+
+## Author
+
+Laravel Technical Assessment Submission
