@@ -26,9 +26,6 @@ class ProcessCsvJob implements ShouldQueue
         $this->uploadId = $uploadId;
     }
 
-
-
-
     public function handle(): void
     {
         $upload = Upload::find($this->uploadId);
